@@ -3,7 +3,7 @@ import React from 'react'
 
 const ChatMessage = ({ darkMode, messages, formaTime }) => {
     return (
-        <div className={`${messages.sender === "user" ? "justify-end" : "justify-start"}`}>
+        <div className={` flex ${messages.sender === "user" ? "justify-end" : "justify-start"}`}>
             <div className={`flex max-w=[80%] md:max-w-[70%] rounded-2xl px-5 py-3.5
         ${messages.sender === "user" ? "bg-gradient-to-r from-indigo-600 to-purple-6oo text-white shadow-md" : darkMode ? "bg-gray-800 text-gray-100 border border-gray-700" : "bg-white text-gray-800 shadow-md"}`}>
                 <div className={`flex-shrink-0 mr-3 ${messages.sender === "user"
@@ -26,12 +26,12 @@ const ChatMessage = ({ darkMode, messages, formaTime }) => {
                                 ? "text-gray-400"
                                 : "text-gray-500"
                             }`}>
-                            {formaTime(messages[0].timestamp)}
+                            {formaTime(messages.timestamp)}
                         </span>
                     </div>
                     <p className='text-sm md:text-base whitespace-pre-warp break-words 
                     leading-relaxed'>
-                        {messages[0].text}
+                        {messages.text}
                     </p>
                 </div>
 
