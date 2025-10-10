@@ -25,7 +25,7 @@ const ChatMessage = ({ darkMode, messages, formaTime }) => {
                             : darkMode
                                 ? "text-gray-400"
                                 : "text-gray-500"
-                            }`}>
+                            } ml-2`}>
                             {formaTime(messages.timestamp)}
                         </span>
                     </div>

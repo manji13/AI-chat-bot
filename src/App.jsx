@@ -4,6 +4,7 @@ import ChatMessage from './components/ChatMessage.jsx';
 import { formaTime, getRandomResponse } from './utils/chatUtils.js'
 import LoadingIndicator from './components/LoadingIndicator.jsx';
 import ChatInput from './components/ChatInput.jsx';
+import {generateContent} from './Services/geminiApi.jsx';
 
 const App = () => {
 
@@ -37,7 +38,7 @@ const App = () => {
     setTimeout(() => {
       const botMessage = {
         id: (Date.now() + 1).toString(),
-        text: getRandomResponse(input),
+        text: generateContent(input),
         sender: "bot",
         timestamp: new Date(),
       };
